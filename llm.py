@@ -38,6 +38,13 @@ def get_response(prompt, model="gpt-5-mini"):
     # 调用 OpenAI 的 Responses 接口
     return response.output_text
 
+def get_completion_from_messages(messages, model="deepseek-v4-flash", temperature=0):
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=temperature, # 控制模型输出的随机程度
+    )
+    return response.choices[0].message.content
 
 if __name__ == "__main__":
     # response = client.responses.create(
